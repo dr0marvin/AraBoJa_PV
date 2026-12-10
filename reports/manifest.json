@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-12-11 00:01 KST",
+  "count": 1,
+  "reports": [
+    {
+      "filename": "PV_Regulatory_Briefing_20261210.html",
+      "rel_path": "reports/PV_Regulatory_Briefing_20261210.html",
+      "date_iso": "2026-12-10",
+      "date_label": "2026.12.10 (목)",
+      "relevant_count": 20,
+      "urgent_count": 4,
+      "size_kb": 184
+    }
+  ]
+}
