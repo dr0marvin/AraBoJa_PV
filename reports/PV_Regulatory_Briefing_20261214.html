@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AraBoJaPV 글로벌 PV·임상 규제 브리핑 (2026-12-14)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --critical: #b91c1c;
+    --critical-bg: #fef2f2;
+    --critical-border: #fecaca;
+    --high: #c2410c;
+    --high-bg: #fff7ed;
+    --high-border: #fed7aa;
+    --medium: #1d4ed8;
+    --medium-bg: #eff6ff;
+    --medium-border: #bfdbfe;
+    --low: #475569;
+    --low-bg: #f1f5f9;
+    --low-border: #cbd5e1;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+    --warn: #a16207;
+    --warn-bg: #fefce8;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    font-size: 14px;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 24px 18px 56px;
+  }
+
+  /* Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .hero h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 13px;
+  }
+  .hero-meta {
+    text-align: right;
+    font-size: 12px;
+    color: #dbeafe;
+  }
+  .hero-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 12px;
+    color: var(--text-subtle);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--text);
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 5px;
+  }
+  .kpi-card.critical .kpi-value { color: var(--critical); }
+  .kpi-card.high .kpi-value { color: var(--high); }
+  .kpi-card.primary .kpi-value { color: var(--primary); }
+
+  /* Deadlines Panel */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .panel-title {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .deadline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 10px;
+  }
+  .deadline-item {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--surface-alt);
+  }
+  .deadline-item.urgent {
+    border-left-color: var(--critical);
+    background: var(--critical-bg);
+    border-color: var(--critical-border);
+  }
+  .deadline-item.soon {
+    border-left-color: var(--high);
+    background: var(--high-bg);
+    border-color: var(--high-border);
+  }
+  .deadline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .dday-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--text);
+    color: #fff;
+  }
+  .deadline-item.urgent .dday-badge { background: var(--critical); }
+  .deadline-item.soon .dday-badge { background: var(--high); }
+  .deadline-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .deadline-date {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  /* Filter Bar */
+  .filter-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .filter-row:last-child { margin-bottom: 0; }
+  .filter-group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    min-width: 64px;
+  }
+  .chip-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--text-muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .chip:hover { border-color: var(--primary); color: var(--primary); }
+  .chip.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.15); }
+  .select-control {
+    padding: 7px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    font-size: 12.5px;
+    background: #fff;
+    color: var(--text);
+  }
+  .btn-reset {
+    padding: 7px 12px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-alt);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+  .btn-reset:hover { background: #e2e8f0; color: var(--text); }
+  .filter-status {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-subtle);
+    font-weight: 600;
+  }
+
+  /* Document Cards */
+  .cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .doc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow);
+  }
+  .doc-card.urgency-CRITICAL { border-left-color: var(--critical); }
+  .doc-card.urgency-HIGH { border-left-color: var(--high); }
+  .doc-card.urgency-MEDIUM { border-left-color: var(--medium); }
+  .doc-card.urgency-LOW { border-left-color: var(--low); }
+
+  .card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .badge-urgency-CRITICAL { background: var(--critical); color: #fff; }
+  .badge-urgency-HIGH { background: var(--high); color: #fff; }
+  .badge-urgency-MEDIUM { background: var(--medium); color: #fff; }
+  .badge-urgency-LOW { background: var(--low); color: #fff; }
+  .badge-agency { background: #0f172a; color: #fff; }
+  .badge-change-NEW { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+  .badge-change-REVISED { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+  .badge-change-UNCHANGED { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  .badge-status-Draft { background: #ede9fe; color: #5b21b6; }
+  .badge-status-Final { background: #e0f2fe; color: #075985; }
+  .badge-status-Notice { background: #f1f5f9; color: #334155; }
+  .badge-cat { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfdbfe; }
+  .badge-skip { background: #fefce8; color: #854d0e; border: 1px solid #fde047; }
+
+  .card-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .card-orig-title {
+    font-size: 12.5px;
+    color: var(--text-subtle);
+    margin-bottom: 8px;
+    word-break: break-word;
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-summary {
+    margin: 0 0 12px;
+    color: var(--text);
+    font-size: 13.5px;
+  }
+  .key-changes {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .key-changes-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 6px;
+  }
+  .key-changes ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .key-changes li {
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+
+  /* 3-Column Company Impact Matrix */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 860px) {
+    .impact-grid { grid-template-columns: 1fr; }
+  }
+  .impact-col {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 13px;
+    background: #ffffff;
+  }
+  .impact-col.sop { border-top: 3px solid #7c3aed; }
+  .impact-col.sdb { border-top: 3px solid #dc2626; }
+  .impact-col.cdms { border-top: 3px solid #0284c7; }
+  .impact-col-title {
+    font-size: 12px;
+    font-weight: 800;
+    margin: 0 0 5px;
+    color: var(--text);
+  }
+  .impact-col p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-muted);
+  }
+
+  .actions-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .actions-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #166534;
+    margin: 0 0 5px;
+  }
+  .actions-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .actions-box li {
+    font-size: 12.5px;
+    color: #14532d;
+    margin-bottom: 3px;
+  }
+
+  .attachments-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--text-subtle);
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+  }
+  .att-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 3px 8px;
+  }
+  .sha-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--text-subtle);
+  }
+
+  /* Agency Telemetry & Error Isolation Table */
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .log-table th, .log-table td {
+    text-align: left;
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .log-table th {
+    background: var(--surface-alt);
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .status-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .status-OK { background: var(--ok-bg); color: var(--ok); border: 1px solid #86efac; }
+  .status-PARTIAL { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde047; }
+  .status-FAILED { background: var(--critical-bg); color: var(--critical); border: 1px solid var(--critical-border); }
+  .status-SKIPPED { background: var(--low-bg); color: var(--low); border: 1px solid var(--low-border); }
+  .error-list {
+    margin: 4px 0 0;
+    padding-left: 16px;
+    color: var(--critical);
+    font-size: 11.5px;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-subtle);
+    margin-top: 24px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <header class="hero">
+    <div>
+      <h1>AraBoJaPV 글로벌 PV·임상 규제 브리핑</h1>
+      <p class="hero-sub">ICH · EMA · FDA · MHRA · PMDA · MFDS 가이드라인·안전성 정보 자동 모니터링 리포트</p>
+    </div>
+    <div class="hero-meta">
+      <div class="hero-pill">Live Monitoring</div><br />
+      생성 시각: 2026-12-14 00:51:31<br />
+      분석 모델: gemini-3.5-flash-lite
+    </div>
+  </header>
+
+  <!-- KPI Summary -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">전체 수집 문서</div>
+      <div class="kpi-value">54</div>
+      <div class="kpi-sub">모니터링 기관 6개</div>
+    </div>
+    <div class="kpi-card primary">
+      <div class="kpi-label">신규 · 개정 처리</div>
+      <div class="kpi-value">37</div>
+      <div class="kpi-sub">1차 프리필터 통과 49건</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">PV·임상 브리핑 대상</div>
+      <div class="kpi-value">8</div>
+      <div class="kpi-sub">Draft 1 / Final 5</div>
+    </div>
+    <div class="kpi-card critical">
+      <div class="kpi-label">긴급 · 높음 조치</div>
+      <div class="kpi-value">3</div>
+      <div class="kpi-sub">CRITICAL 0 / HIGH 3</div>
+    </div>
+    <div class="kpi-card high">
+      <div class="kpi-label">의견 마감 / 시행 일정</div>
+      <div class="kpi-value">7</div>
+      <div class="kpi-sub">D-Day 추적 항목</div>
+    </div>
+  </section>
+
+  <!-- Urgent Deadlines Panel -->
+  
+  <section class="panel">
+    <h2 class="panel-title">
+      <span>긴급 D-Day 마감 및 시행 일정 (Comment Deadlines &amp; Effective Dates)</span>
+      <span style="font-size:12px;color:var(--text-subtle);font-weight:500;">가장 임박한 일정 순</span>
+    </h2>
+    <div class="deadline-grid">
+      
+      <div class="deadline-item soon">
+        <div class="deadline-top">
+          <span class="badge badge-agency">EMA</span>
+          <span class="dday-badge">
+            D-18
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting" target="_blank" rel="noopener noreferrer">EMA 관리이사회 2026년 12월 회의 주요 하이라이트 및 2027년 업무 프로그램</a>
+        </div>
+        <div class="deadline-date">시행 예정일: <strong>2027-01-01</strong></div>
+      </div>
+      
+      <div class="deadline-item ">
+        <div class="deadline-top">
+          <span class="badge badge-agency">FDA</span>
+          <span class="dday-badge">
+            D-53
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://www.federalregister.gov/documents/2026/12/07/2026-24752/providing-submissions-in-electronic-format-postmarketing-safety-reports-revised-draft-guidance-for" target="_blank" rel="noopener noreferrer">전자 포맷 제출: 시판 후 안전성 보고(개정 초안 가이드라인 산업계 제공 안내)</a>
+        </div>
+        <div class="deadline-date">의견 제출 마감: <strong>2027-02-05</strong></div>
+      </div>
+      
+      <div class="deadline-item urgent">
+        <div class="deadline-top">
+          <span class="badge badge-agency">ICH</span>
+          <span class="dday-badge">
+            D+194 (경과)
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://ich.org/ich-e6r3-good-clinical-practice-annex-2-adopted-and-published/" target="_blank" rel="noopener noreferrer">ICH E6(R3) 우수임상시험관리기준(GCP) 부록 2 채택 및 발행</a>
+        </div>
+        <div class="deadline-date">시행 예정일: <strong>2026-06-03</strong></div>
+      </div>
+      
+      <div class="deadline-item urgent">
+        <div class="deadline-top">
+          <span class="badge badge-agency">ICH</span>
+          <span class="dday-badge">
+            D+194 (경과)
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://ich.org/press-release-ich-assembly-meeting-rio-de-janeiro-june-2026/" target="_blank" rel="noopener noreferrer">2026년 6월 리우데자네이루 ICH 총회 개최 및 ICH E6(R3) GCP Annex 2 최종 채택</a>
+        </div>
+        <div class="deadline-date">시행 예정일: <strong>2026-06-03</strong></div>
+      </div>
+      
+      <div class="deadline-item urgent">
+        <div class="deadline-top">
+          <span class="badge badge-agency">EMA</span>
+          <span class="dday-badge">
+            D+3 (경과)
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://www.ema.europa.eu/en/partners-networks/international-activities/multilateral-coalitions-initiatives/opening-procedures-ema-non-eu-authorities-open-framework" target="_blank" rel="noopener noreferrer">EMA 비EU 규제기관 절차 개방(OPEN) 프레임워크 확대 안내</a>
+        </div>
+        <div class="deadline-date">시행 예정일: <strong>2026-12-11</strong></div>
+      </div>
+      
+      <div class="deadline-item urgent">
+        <div class="deadline-top">
+          <span class="badge badge-agency">PMDA</span>
+          <span class="dday-badge">
+            D+3 (경과)
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://www.pmda.go.jp/rs-std-jp/standards-development/guidance-guideline/0003.html" target="_blank" rel="noopener noreferrer">외국에서 임상개발이 선행된 항악성종양제에 관한 일본인 환자의 인용성 평가의 생각에 대하여(Early Consideration)</a>
+        </div>
+        <div class="deadline-date">시행 예정일: <strong>2026-12-11</strong></div>
+      </div>
+      
+      <div class="deadline-item urgent">
+        <div class="deadline-top">
+          <span class="badge badge-agency">MFDS</span>
+          <span class="dday-badge">
+            D+3 (경과)
+          </span>
+        </div>
+        <div class="deadline-title">
+          <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047" target="_blank" rel="noopener noreferrer">인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)</a>
+        </div>
+        <div class="deadline-date">시행 예정일: <strong>2026-12-11</strong></div>
+      </div>
+      
+    </div>
+  </section>
+  
+
+  <!-- Interactive Client-side Filters -->
+  <section class="filter-bar">
+    <div class="filter-row">
+      <span class="filter-group-label">기관</span>
+      <div class="chip-group" id="agency-chips">
+        <button type="button" class="chip active" data-filter-agency="ALL">전체</button>
+        
+        <button type="button" class="chip" data-filter-agency="ICH">ICH</button>
+        
+        <button type="button" class="chip" data-filter-agency="EMA">EMA</button>
+        
+        <button type="button" class="chip" data-filter-agency="FDA">FDA</button>
+        
+        <button type="button" class="chip" data-filter-agency="MHRA">MHRA</button>
+        
+        <button type="button" class="chip" data-filter-agency="PMDA">PMDA</button>
+        
+        <button type="button" class="chip" data-filter-agency="MFDS">MFDS</button>
+        
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-group-label">영역</span>
+      <div class="chip-group" id="category-chips">
+        <button type="button" class="chip active" data-filter-category="ALL">전체</button>
+        <button type="button" class="chip" data-filter-category="PV">PV</button>
+        <button type="button" class="chip" data-filter-category="Clinical">Clinical</button>
+        <button type="button" class="chip" data-filter-category="SafetyDB·E2B">SafetyDB·E2B</button>
+        <button type="button" class="chip" data-filter-category="eCRF·CDMS">eCRF·CDMS</button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-group-label">상세 필터</span>
+      <select id="urgency-select" class="select-control">
+        <option value="ALL">긴급도: 전체</option>
+        <option value="CRITICAL">CRITICAL</option>
+        <option value="HIGH">HIGH</option>
+        <option value="MEDIUM">MEDIUM</option>
+        <option value="LOW">LOW</option>
+      </select>
+      <select id="status-select" class="select-control">
+        <option value="ALL">문서상태: 전체</option>
+        <option value="Draft">Draft (의견조회/예고)</option>
+        <option value="Final">Final (확정/시행)</option>
+        <option value="Notice">Notice (공지/알림)</option>
+      </select>
+      <select id="change-select" class="select-control">
+        <option value="ALL">변경구분: 전체</option>
+        <option value="NEW">NEW (신규)</option>
+        <option value="REVISED">REVISED (개정)</option>
+        <option value="UNCHANGED">UNCHANGED (캐시)</option>
+      </select>
+      <input type="search" id="search-input" class="search-input" placeholder="제목, 원문, 키워드, SOP/E2B/CDMS 검색..." />
+      <button type="button" id="reset-filters" class="btn-reset">초기화</button>
+      <span class="filter-status" id="filter-count">표시 중: 8 / 8건</span>
+    </div>
+  </section>
+
+  <!-- Briefing Cards -->
+  <section class="cards-list" id="cards-container">
+    
+      
+      <article
+        class="doc-card urgency-HIGH"
+        data-agency="FDA"
+        data-categories="PV|SafetyDB·E2B"
+        data-urgency="HIGH"
+        data-status="Draft"
+        data-change="REVISED"
+        data-search="전자 포맷 제출: 시판 후 안전성 보고(개정 초안 가이드라인 산업계 제공 안내) providing submissions in electronic format-postmarketing safety reports (revised); draft guidance for industry; availability 미국 fda는 특정 인체용 의약품, 생물학적 제제, 복합제의 시판 후 안전성 보고(icsr 및 icsr 첨부파일 등)를 전자적으로 제출하기 위한 개정 초안 가이드라인을 발표했습니다. 이번 개정은 의료용 가스 및 비처방약 추가 조건 규칙 준수와 관련된 전자 보고 권고사항을 반영하기 위함이며, 2027년 2월 5일까지 대중의 의견을 수렴합니다. sop-pv-001(이상사례 수집 및 신속보고) 및 관련 시판 후 보고 표준절차서 내 미국 fda 전송 규격 및 제출 요건 검토 필요 fda faers 전송을 위한 e2b(r3) xml 스키마, 게이트웨이(esg) 연계 및 특정 품목(의료용 가스, 비처방약 등)에 대한 필드 밸리데이션 규칙 변경 사항 모니터링 필요 시판 후 임상 조사 또는 pms 데이터 연계 시 icsr 전자 제출 요건 변화에 따른 데이터 항목 정합성 확인 필요 icsr safety ind guidance ich prac labeling postmarketing"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-HIGH">HIGH</span>
+          <span class="badge badge-agency">FDA</span>
+          <span class="badge badge-change-REVISED">REVISED</span>
+          <span class="badge badge-status-Draft">Draft</span>
+          
+          <span class="badge badge-cat">PV</span>
+          
+          <span class="badge badge-cat">SafetyDB·E2B</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://www.federalregister.gov/documents/2026/12/07/2026-24752/providing-submissions-in-electronic-format-postmarketing-safety-reports-revised-draft-guidance-for" target="_blank" rel="noopener noreferrer">전자 포맷 제출: 시판 후 안전성 보고(개정 초안 가이드라인 산업계 제공 안내)</a>
+        </h3>
+        <div class="card-orig-title">원문: Providing Submissions in Electronic Format-Postmarketing Safety Reports (Revised); Draft Guidance for Industry; Availability</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>Federal Register FDA Official JSON API</strong></span>
+          <span>게시일: <strong>2026-12-07</strong></span>
+          
+          <span style="color:var(--critical);">의견 마감: <strong>2027-02-05</strong> (D-53)</span>
+          
+          
+          <span><a href="https://www.federalregister.gov/documents/2026/12/07/2026-24752/providing-submissions-in-electronic-format-postmarketing-safety-reports-revised-draft-guidance-for" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">미국 FDA는 특정 인체용 의약품, 생물학적 제제, 복합제의 시판 후 안전성 보고(ICSR 및 ICSR 첨부파일 등)를 전자적으로 제출하기 위한 개정 초안 가이드라인을 발표했습니다. 이번 개정은 의료용 가스 및 비처방약 추가 조건 규칙 준수와 관련된 전자 보고 권고사항을 반영하기 위함이며, 2027년 2월 5일까지 대중의 의견을 수렴합니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>2022년 발행된 최종 가이드라인의 개정 초안(Draft Guidance) 공개</li>
+            
+            <li>시판 후 개별증례안전성보고(ICSR) 및 관련 첨부파일의 전자 제출 절차 및 요건 구체화</li>
+            
+            <li>의료용 가스 및 비처방약 추가 조건(ACNU) 관련 최종 규칙을 준수하기 위한 전자 보고 권고사항 반영</li>
+            
+            <li>2027년 2월 5일까지 대중 및 산업계 의견 수렴(Public Comment) 진행</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>SOP-PV-001(이상사례 수집 및 신속보고) 및 관련 시판 후 보고 표준절차서 내 미국 FDA 전송 규격 및 제출 요건 검토 필요</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>FDA FAERS 전송을 위한 E2B(R3) XML 스키마, 게이트웨이(ESG) 연계 및 특정 품목(의료용 가스, 비처방약 등)에 대한 필드 밸리데이션 규칙 변경 사항 모니터링 필요</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>시판 후 임상 조사 또는 PMS 데이터 연계 시 ICSR 전자 제출 요건 변화에 따른 데이터 항목 정합성 확인 필요</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>PV 규제과학 담당 부서는 개정 초안 내용을 검토하고 필요시 2027년 2월 5일 마감 전 사내 의견 수렴 반영</li>
+            
+            <li>IT 및 Safety DB 관리 부서는 FDA ESG/FAERS 제출 시스템 변경 사항 대비</li>
+            
+            <li>SOP-PV-001 개정 소요 발생 여부 모니터링</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (3):</strong>
+          
+          <span class="att-pill">
+            <a href="https://www.govinfo.gov/content/pkg/FR-2026-12-07/pdf/2026-24752.pdf" target="_blank" rel="noopener noreferrer">2026-24752.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: c250f1127322c1c5f5adc84999cc4278af17914eefedb187ef175062a33b2b3c">SHA256:c250f11273</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://public-inspection.federalregister.gov/2026-24752.pdf?1796391928" target="_blank" rel="noopener noreferrer">2026-24752.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: d2984ab9d43afa6bf7eb0c16060939f4417592ef583015a5c6ff63224c431c44">SHA256:d2984ab9d4</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://www.archives.gov/files/federal-register/write/handbook/ddh.pdf#page=9" target="_blank" rel="noopener noreferrer">ddh.pdf#page=9</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: 23228934343294b0cd9785703bf287a86258ec716ecd62d9332ee09cb695ebc6">SHA256:2322893434</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-HIGH"
+        data-agency="ICH"
+        data-categories="Clinical|eCRF·CDMS"
+        data-urgency="HIGH"
+        data-status="Final"
+        data-change="NEW"
+        data-search="ich e6(r3) 우수임상시험관리기준(gcp) 부록 2 채택 및 발행 ich e6(r3): good clinical practice annex 2 adopted and published 국제의약품규제조화위원회(ich)가 ich e6(r3) gcp의 마지막 조각인 부록 2(annex 2)를 공식 채택하고 원칙, 부록 1, 부록 2를 통합한 단일 ich e6(r3) 가이드라인을 완성하였습니다. 부록 2는 분산형 임상시험(dct), 실사용데이터(rwd) 활용, 실용적 임상 요소 등 진화하는 임상 환경에 맞춘 추가적인 gcp 고려사항을 제공합니다. 이에 따라 자사는 전 세계 규제기관(fda, ema, mfds 등)의 r3 도입 로드맵에 맞춘 임상 품질 및 데이터 무결성 체계 개편이 요구됩니다. sop-cl-001(임상시험 계획·실시·모니터링 및 edc/cdms 데이터 관리) 내 분산형 임상시험(dct), rwd 활용, 디지털 건강 기술(dht) 적용 등에 대한 리스크 기반 품질 관리 절차 보완 및 개정 필요 임상시험 중 수집되는 안전성 정보 및 rwd 기반 이상사례 수집 범위 확대에 따른 safety db 내 수집 필드 및 연계 검토 필요 dct 및 원격 모니터링, esource/rwd 연계에 따른 ecrf 데이터 무결성 및 21 cfr part 11 / alcoa+ 준수 요건 강화 반영 필요 gcp ich e6 ich e8 safety e6 e8 clinical trial clinical trials ind guideline ich prac"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-HIGH">HIGH</span>
+          <span class="badge badge-agency">ICH</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Final">Final</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          <span class="badge badge-cat">eCRF·CDMS</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://ich.org/ich-e6r3-good-clinical-practice-annex-2-adopted-and-published/" target="_blank" rel="noopener noreferrer">ICH E6(R3) 우수임상시험관리기준(GCP) 부록 2 채택 및 발행</a>
+        </h3>
+        <div class="card-orig-title">원문: ICH E6(R3): Good Clinical Practice Annex 2 Adopted and Published</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>ICH News</strong></span>
+          <span>게시일: <strong>미상</strong></span>
+          
+          
+          <span style="color:var(--primary);">시행 예정: <strong>2026-06-03</strong></span>
+          
+          <span><a href="https://ich.org/ich-e6r3-good-clinical-practice-annex-2-adopted-and-published/" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">국제의약품규제조화위원회(ICH)가 ICH E6(R3) GCP의 마지막 조각인 부록 2(Annex 2)를 공식 채택하고 원칙, 부록 1, 부록 2를 통합한 단일 ICH E6(R3) 가이드라인을 완성하였습니다. 부록 2는 분산형 임상시험(DCT), 실사용데이터(RWD) 활용, 실용적 임상 요소 등 진화하는 임상 환경에 맞춘 추가적인 GCP 고려사항을 제공합니다. 이에 따라 자사는 전 세계 규제기관(FDA, EMA, MFDS 등)의 R3 도입 로드맵에 맞춘 임상 품질 및 데이터 무결성 체계 개편이 요구됩니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>ICH E6(R3) 부록 2(Annex 2) 채택으로 원칙, 부록 1, 부록 2가 통합된 단일 R3 가이드라인 완성</li>
+            
+            <li>분산형 임상시험(DCT) 요소, 실용적(Pragmatic) 임상 요소, 실사용데이터(RWD) 활용에 대한 구체적 GCP 요건 제시</li>
+            
+            <li>기술 사용 증가, 대규모 데이터 수집, 중앙 검사 기관 활용 등 복잡해진 현대 임상 환경에 대응하는 리스크 기반 프레임워크 강화</li>
+            
+            <li>2026년 말까지 한시적으로 Annex 2 단독 문서를 제공하며 전면적인 통합 가이드라인 적용 준비 필요</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>SOP-CL-001(임상시험 계획·실시·모니터링 및 EDC/CDMS 데이터 관리) 내 분산형 임상시험(DCT), RWD 활용, 디지털 건강 기술(DHT) 적용 등에 대한 리스크 기반 품질 관리 절차 보완 및 개정 필요</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>임상시험 중 수집되는 안전성 정보 및 RWD 기반 이상사례 수집 범위 확대에 따른 Safety DB 내 수집 필드 및 연계 검토 필요</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>DCT 및 원격 모니터링, eSource/RWD 연계에 따른 eCRF 데이터 무결성 및 21 CFR Part 11 / ALCOA+ 준수 요건 강화 반영 필요</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>통합된 ICH E6(R3) 가이드라인 전문을 확보하고 자사 기존 GCP SOP(SOP-CL-001 등)와의 갭 분석(Gap Analysis) 수행</li>
+            
+            <li>분산형 임상시험(DCT) 및 RWD를 활용하는 파이프라인의 임상 설계 및 데이터 관리 프로세스 점검</li>
+            
+            <li>임상 운영팀, 데이터 관리팀(DM), QA 부서 대상 ICH E6(R3) 개정 교육 실시</li>
+            
+          </ul>
+        </div>
+        
+
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-HIGH"
+        data-agency="ICH"
+        data-categories="Clinical"
+        data-urgency="HIGH"
+        data-status="Final"
+        data-change="NEW"
+        data-search="2026년 6월 리우데자네이루 ich 총회 개최 및 ich e6(r3) gcp annex 2 최종 채택 press release: ich assembly meeting, rio de janeiro, june 2026 2026년 6월 리우데자네이루에서 개최된 ich 총회에서 ich e6(r3) 가이드라인의 annex 2가 step 4(최종 확정) 단계에 도달하여 채택되었습니다. 본 annex 2는 임상시험 실시기관, 연구자 책임, irb/iec 소통, 임상시험용 의약품 관리 및 연구자 감독(investigator oversight)에 대한 세부 기준을 규정하고 있습니다. 글로벌 임상시험을 수행하는 제약사는 해당 최종 가이드라인에 맞추어 임상 품질 관리 프로세스를 정비해야 합니다. 자사 임상시험 운영 sop(sop-cl-001 등)에 ich e6(r3) annex 2의 신규 요구사항(연구자 감독, 임상시험용 의약품 관리, irb 소통 절차 등)을 반영하여 개정 필요 본 annex 2 채택은 임상 설계 및 임상 운영 프로세스에 주로 관련되므로, safety db의 e2b(r3) 기술 스키마나 밸리데이션 규칙 변경과의 직접적 연계성은 낮음 임상 데이터 관리(dm) 및 edc/ecrf 구축 시, 프로토콜 및 gcp 가이드라인 변경에 따른 임상 데이터 수집 항목 및 감사추적(audit trail) 정합성 재검토 필요 ich e21 ich e22 ich e23 ich e6 ich m13 ich m18 ich m4q ich m7 ich q1 ich q3e ich q4b ich q5e ich q6 ich s13 meddra safety"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-HIGH">HIGH</span>
+          <span class="badge badge-agency">ICH</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Final">Final</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://ich.org/press-release-ich-assembly-meeting-rio-de-janeiro-june-2026/" target="_blank" rel="noopener noreferrer">2026년 6월 리우데자네이루 ICH 총회 개최 및 ICH E6(R3) GCP Annex 2 최종 채택</a>
+        </h3>
+        <div class="card-orig-title">원문: Press Release: ICH Assembly Meeting, Rio de Janeiro, June 2026</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>ICH News</strong></span>
+          <span>게시일: <strong>미상</strong></span>
+          
+          
+          <span style="color:var(--primary);">시행 예정: <strong>2026-06-03</strong></span>
+          
+          <span><a href="https://ich.org/press-release-ich-assembly-meeting-rio-de-janeiro-june-2026/" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">2026년 6월 리우데자네이루에서 개최된 ICH 총회에서 ICH E6(R3) 가이드라인의 Annex 2가 Step 4(최종 확정) 단계에 도달하여 채택되었습니다. 본 Annex 2는 임상시험 실시기관, 연구자 책임, IRB/IEC 소통, 임상시험용 의약품 관리 및 연구자 감독(Investigator Oversight)에 대한 세부 기준을 규정하고 있습니다. 글로벌 임상시험을 수행하는 제약사는 해당 최종 가이드라인에 맞추어 임상 품질 관리 프로세스를 정비해야 합니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>ICH E6(R3) GCP Annex 2 최종안(Step 4) 공식 채택</li>
+            
+            <li>임상시험 연구자의 책임 및 임상시험 실시기관 내 의료 전문가 감독(Investigator Oversight) 지침 구체화</li>
+            
+            <li>IRB/IEC 커뮤니케이션 및 동의철회 고려사항 세분화</li>
+            
+            <li>임상시험용 의약품(IP) 관리 규정 보완</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>자사 임상시험 운영 SOP(SOP-CL-001 등)에 ICH E6(R3) Annex 2의 신규 요구사항(연구자 감독, 임상시험용 의약품 관리, IRB 소통 절차 등)을 반영하여 개정 필요</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>본 Annex 2 채택은 임상 설계 및 임상 운영 프로세스에 주로 관련되므로, Safety DB의 E2B(R3) 기술 스키마나 밸리데이션 규칙 변경과의 직접적 연계성은 낮음</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>임상 데이터 관리(DM) 및 EDC/eCRF 구축 시, 프로토콜 및 GCP 가이드라인 변경에 따른 임상 데이터 수집 항목 및 감사추적(Audit Trail) 정합성 재검토 필요</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>임상개발팀 및 RA 팀은 ICH E6(R3) Annex 2 최종 전문을 검토하고 사내 임상 SOP(SOP-CL-001) 개정 계획 수립</li>
+            
+            <li>진행 중인 글로벌 임상시험(1~3상)의 임상시험 실시기관(Investigator Site) 관리 및 연구자 감독(Oversight) 프로세스 점검</li>
+            
+            <li>임상 품질 보증(QA) 부서는 개정된 GCP 기준에 맞추어 임상 모니터링 및 실태조사(Inspection) 체크리스트 업데이트</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (3):</strong>
+          
+          <span class="att-pill">
+            <a href="https://ich.org/wp-content/uploads/2026/10/ICH_Strategic_Vision_2026_0603.pdf" target="_blank" rel="noopener noreferrer">ICH_Strategic_Vision_2026_0603.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: 6c5130204b648bea9d5cb9608ff9009ead2adca57bb1219e95dc8cf0f4f48fa6">SHA256:6c5130204b</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://ich.org/wp-content/uploads/2026/10/ICH_E6R3_Annex-2_Guideline_Step-4_2026_0603_0.pdf" target="_blank" rel="noopener noreferrer">ICH_E6R3_Annex-2_Guideline_Step-4_2026_0603_0.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: 1cd3d44bcbaa55b083029d333f0b1a2c921da4892eecf326c5648e4446a02f22">SHA256:1cd3d44bcb</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://ich.org/wp-content/uploads/2026/10/ICH_TTF_final_report_2026_0603_for_website.pdf" target="_blank" rel="noopener noreferrer">ICH_TTF_final_report_2026_0603_for_website.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: 007ebca5f8a40eb9d4c57f9e9cabd8574d1b40603d8c25dd06d7c196b7d8731a">SHA256:007ebca5f8</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-MEDIUM"
+        data-agency="EMA"
+        data-categories="Clinical"
+        data-urgency="MEDIUM"
+        data-status="Final"
+        data-change="NEW"
+        data-search="ema 비eu 규제기관 절차 개방(open) 프레임워크 확대 안내 opening procedures at ema to non-eu authorities (open) framework 유럽의약품청(ema)은 비eu 규제기관(한국 mfds 포함)과의 과학적 평가 협력을 위한 open(opening procedures at ema to non-eu authorities) 프레임워크의 적용 범위를 항생제 내성 치료제, prime 지정약물, 미충족 의료 수요 의약품 및 공중보건 비상대응 백신·치료제 등으로 공식 확대하고 파트너 기관을 추가했습니다. 이에 따라 제약사는 동등한 적응증 및 허가 서류를 ema와 참여 비eu 규제기관에 병행 제출하여 유사한 일정으로 동시 심사를 진행할 수 있게 되었습니다. 본 프레임워크 활용 시 규제 조화 및 신속한 환자 접근성이 기대되며, 사전 제출 의향서(letter of intent) 제출 시 각국 지사와 긴밀한 조율이 요구됩니다. 글로벌 다국가 허가 전략 수립 및 규제기관 동시 제출 절차와 관련된 인허가(ra) sop 개정 및 검토가 필요합니다. 본 문서는 규제기관 간 협력 프레임워크에 관한 내용으로, safety db 자체의 e2b(r3) xml 스키마나 밸리데이션 규칙에는 직접적인 영향이 없습니다. 임상 데이터 관리(cdms/edc) 및 ecrf 시스템에 직접적인 기술적 변경은 없으나, 다국가 동시 허가를 위한 임상 데이터 패키지 정합성 유지에 간접적 영향이 있습니다. safety drug safety ind guidance ich"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-MEDIUM">MEDIUM</span>
+          <span class="badge badge-agency">EMA</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Final">Final</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://www.ema.europa.eu/en/partners-networks/international-activities/multilateral-coalitions-initiatives/opening-procedures-ema-non-eu-authorities-open-framework" target="_blank" rel="noopener noreferrer">EMA 비EU 규제기관 절차 개방(OPEN) 프레임워크 확대 안내</a>
+        </h3>
+        <div class="card-orig-title">원문: Opening procedures at EMA to non-EU authorities (OPEN) framework</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>EMA What's New RSS</strong></span>
+          <span>게시일: <strong>2026-12-11</strong></span>
+          
+          
+          <span style="color:var(--primary);">시행 예정: <strong>2026-12-11</strong></span>
+          
+          <span><a href="https://www.ema.europa.eu/en/partners-networks/international-activities/multilateral-coalitions-initiatives/opening-procedures-ema-non-eu-authorities-open-framework" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">유럽의약품청(EMA)은 비EU 규제기관(한국 MFDS 포함)과의 과학적 평가 협력을 위한 OPEN(Opening procedures at EMA to non-EU authorities) 프레임워크의 적용 범위를 항생제 내성 치료제, PRIME 지정약물, 미충족 의료 수요 의약품 및 공중보건 비상대응 백신·치료제 등으로 공식 확대하고 파트너 기관을 추가했습니다. 이에 따라 제약사는 동등한 적응증 및 허가 서류를 EMA와 참여 비EU 규제기관에 병행 제출하여 유사한 일정으로 동시 심사를 진행할 수 있게 되었습니다. 본 프레임워크 활용 시 규제 조화 및 신속한 환자 접근성이 기대되며, 사전 제출 의향서(Letter of Intent) 제출 시 각국 지사와 긴밀한 조율이 요구됩니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>EMA와 비EU 규제기관(TGA, ANVISA, Health Canada, MFDS, PMDA, Swissmedic, WHO, 신규 추가된 싱가포르 HSA 및 뉴질랜드 Medsafe) 간 과학적 평가 및 정보 공유 협력 체계 강화</li>
+            
+            <li>OPEN 프레임워크 적용 대상: 항생제 내성(AMR) 치료제, PRIME 지정 의약품, 미충족 의료 수요 의약품, 공중보건 비상대응 백신 및 치료제</li>
+            
+            <li>적용 절차: 초기 품목허가신청(MAA) 및 시판 후 변경허가(적응증 확대, 품질 변경 등) 시 적용</li>
+            
+            <li>제출 요건: EMA 제출일 기준 1개월 이내에 적어도 하나의 OPEN 파트너 기관에 병행 신청해야 하며, 국가 간 허가 서류 및 제안 적응증의 조화(Harmonization)가 필수적임</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>글로벌 다국가 허가 전략 수립 및 규제기관 동시 제출 절차와 관련된 인허가(RA) SOP 개정 및 검토가 필요합니다.</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>본 문서는 규제기관 간 협력 프레임워크에 관한 내용으로, Safety DB 자체의 E2B(R3) XML 스키마나 밸리데이션 규칙에는 직접적인 영향이 없습니다.</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>임상 데이터 관리(CDMS/EDC) 및 eCRF 시스템에 직접적인 기술적 변경은 없으나, 다국가 동시 허가를 위한 임상 데이터 패키지 정합성 유지에 간접적 영향이 있습니다.</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>글로벌 파이프라인 중 PRIME 지정 품목이나 미충족 의료 수요 치료제의 EMA 허가 시 OPEN 프레임워크 활용 여부 검토</li>
+            
+            <li>EMA 제출일과 비EU 규제기관(MFDS 등) 제출일 간 1개월 이내 싱크(Sync)를 맞추기 위한 각국 RA 팀 간 일정 조율 체계 마련</li>
+            
+            <li>동일한 허가 서류 및 적응증 초안이 각 참여 규제기관에 일관되게 제출되도록 문서 관리 프로세스 점검</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (2):</strong>
+          
+          <span class="att-pill">
+            <a href="https://www.ema.europa.eu/en/documents/other/questions-answers-open-framework_en.pdf" target="_blank" rel="noopener noreferrer">questions-answers-open-framework_en.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: 84ecce9691534f33af9cb3895bd0b78281dfb3351b3f0e3e6c800691b254acea">SHA256:84ecce9691</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://www.ema.europa.eu/en/documents/report/open-pilot-one-year-review-and-recommendations_en.pdf" target="_blank" rel="noopener noreferrer">open-pilot-one-year-review-and-recommendations_en.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: e91563f652fa5aef12d4afcc9814c87197fe54d8bb427e1004978a8cfa1c1bef">SHA256:e91563f652</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-MEDIUM"
+        data-agency="EMA"
+        data-categories="Clinical"
+        data-urgency="MEDIUM"
+        data-status="Notice"
+        data-change="NEW"
+        data-search="ema 인간용 의약품 중앙집중식 허가 절차 제17차 제약 이해관계자 플랫폼 회의록 요약 highlights - seventeenth meeting of the industry stakeholder platform on the operation of the centralised procedure for human medicines 본 문서는 ema와 제약업계 이해관계자 간의 제17차 플랫폼 회의 결과 보고서로, 신약 제약 입법(npl) 이행에 따른 중앙집중식 허가 절차 변경, 위원회 개혁, 활성 물질 마스터 파일(asmf) 인증, 데이터 독점권 바우처(tev) 등에 대한 주요 논의 사항을 담고 있습니다. 특히 평가 기간 단축(d180 목표), 과학적 검증 강화, 롤링 q&a 도입 등 임상 및 인허가 절차의 대대적인 개편 방향이 포함되어 있습니다. 향후 ema 제출 절차, 클록 스톱 대응, 과학적 검증 및 d180 평가 일정에 맞추어 인허가 관련 사내 sop 개정 및 타임라인 수립 프로세스 정비가 필요합니다. 직접적인 safety db xml 스키마나 e2b(r3) 밸리데이션 규칙 변경은 본 회의록에 포함되어 있지 않으나, 향후 npl 세부 규정 확정 시 안전성 보고 관련 규제 연계 모니터링이 필요합니다. 임상시험 계획 승인 및 중앙집중식 허가(centralised procedure) 관련 타임라인 변경에 따라 임상 데이터 관리 및 제출 일정 조정이 요구될 수 있습니다. ind"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-MEDIUM">MEDIUM</span>
+          <span class="badge badge-agency">EMA</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Notice">Notice</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://www.ema.europa.eu/system/files/documents/report/highlight-report-17th-meeting-industry-stakeholder-platform-operation-en.pdf" target="_blank" rel="noopener noreferrer">EMA 인간용 의약품 중앙집중식 허가 절차 제17차 제약 이해관계자 플랫폼 회의록 요약</a>
+        </h3>
+        <div class="card-orig-title">원문: Highlights - Seventeenth meeting of the industry stakeholder platform on the operation of the centralised procedure for human medicines</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>EMA What's New RSS</strong></span>
+          <span>게시일: <strong>2026-12-11</strong></span>
+          
+          
+          <span><a href="https://www.ema.europa.eu/system/files/documents/report/highlight-report-17th-meeting-industry-stakeholder-platform-operation-en.pdf" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">본 문서는 EMA와 제약업계 이해관계자 간의 제17차 플랫폼 회의 결과 보고서로, 신약 제약 입법(NPL) 이행에 따른 중앙집중식 허가 절차 변경, 위원회 개혁, 활성 물질 마스터 파일(ASMF) 인증, 데이터 독점권 바우처(TEV) 등에 대한 주요 논의 사항을 담고 있습니다. 특히 평가 기간 단축(D180 목표), 과학적 검증 강화, 롤링 Q&A 도입 등 임상 및 인허가 절차의 대대적인 개편 방향이 포함되어 있습니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>신약 제약 입법(NPL)에 따른 중앙집중식 허가 평가 기간을 D180으로 단축 추진</li>
+            
+            <li>기존 1단계 평가 기간 단순 단축이 아닌, 단일 마일스톤 클록 스톱 및 롤링 Q&A 방식 도입 검토</li>
+            
+            <li>미성숙한 도지에 대한 사전 차단을 위해 20일간의 강력한 과학적 검증(Scientific Validation) 단계 운영 및 사전 제출일 합의 의무화</li>
+            
+            <li>NPL 품질 및 제조 스트림(ASMF, AQMF, PTMF 인증) 도입 추진 (2028년 말 시행 목표)</li>
+            
+            <li>전환 가능한 데이터 독점권 바우처(TEV) 및 Annex II 개정에 대한 업계 의견 수렴 진행</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>향후 EMA 제출 절차, 클록 스톱 대응, 과학적 검증 및 D180 평가 일정에 맞추어 인허가 관련 사내 SOP 개정 및 타임라인 수립 프로세스 정비가 필요합니다.</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>직접적인 Safety DB XML 스키마나 E2B(R3) 밸리데이션 규칙 변경은 본 회의록에 포함되어 있지 않으나, 향후 NPL 세부 규정 확정 시 안전성 보고 관련 규제 연계 모니터링이 필요합니다.</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>임상시험 계획 승인 및 중앙집중식 허가(Centralised Procedure) 관련 타임라인 변경에 따라 임상 데이터 관리 및 제출 일정 조정이 요구될 수 있습니다.</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>RA/임상 담당 부서는 NPL 이행에 따른 D180 평가 프로세스 및 강화된 과학적 검증 절차 변화 모니터링</li>
+            
+            <li>유럽 다국가 임상(CTIS) 및 중앙집중식 품목허가(MAA) 제출 일정 수립 시 사전 제출일 조율 및 단축된 클록 스톱 기간 반영</li>
+            
+            <li>EMA가 향후 개설할 Sounding Board 등 피드백 채널을 통해 규제 이행 세부 사항에 대한 업계 의견 제시 검토</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (1):</strong>
+          
+          <span class="att-pill">
+            <a href="https://www.ema.europa.eu/system/files/documents/report/highlight-report-17th-meeting-industry-stakeholder-platform-operation-en.pdf" target="_blank" rel="noopener noreferrer">highlight-report-17th-meeting-industry-stakeholder-platform-operation-en.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: a1e06ed67afb8a8e1d7c34475e881a805f826c7875099426faac35a216e72b88">SHA256:a1e06ed67a</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-MEDIUM"
+        data-agency="EMA"
+        data-categories="Clinical"
+        data-urgency="MEDIUM"
+        data-status="Final"
+        data-change="NEW"
+        data-search="ema 관리이사회 2026년 12월 회의 주요 하이라이트 및 2027년 업무 프로그램 ema management board: highlights of december 2026 meeting 본 문서는 2026년 12월 개최된 ema 관리이사회 회의 결과를 담고 있으며, eu 신약 제약 입법안의 관보 게재, ctis(임상시험정보시스템) 1.0의 적응 및 ctis 2.0 플랫폼 현대화 계획, 그리고 2027년 예산 및 업무 프로그램 승인 내용을 다루고 있습니다. 특히 ctis 안전성 모듈의 성공적 가동과 향후 생명공학법(biotech act) 연계 기능 개선이 강조되었습니다. eu 임상시험 규제 프레임워크 개편 및 ctis 기능 개선에 따른 자사 유럽 다국가 임상시험 승인, 안전성 보고(susar 등) 관련 내부 sop 및 프로세스 점검 필요 ctis 안전성 모듈 및 관련 규제 기관 포털 연계에 따른 직접적인 e2b(r3) 스키마 변경은 없으나, 향후 ctis 2.0 및 eu 규제 환경 변화에 따른 db 연동 모니터링 필요 유럽 다국가 임상 진행 시 ctis 제출 및 관리 절차 변화에 발맞추어 edc/cdms 내 임상시험 문서 관리 및 안전성 정보 교환 워크플로우 정합성 유지 필요 ctis safety clinical trial clinical trials guidance ich prac"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-MEDIUM">MEDIUM</span>
+          <span class="badge badge-agency">EMA</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Final">Final</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting" target="_blank" rel="noopener noreferrer">EMA 관리이사회 2026년 12월 회의 주요 하이라이트 및 2027년 업무 프로그램</a>
+        </h3>
+        <div class="card-orig-title">원문: EMA Management Board: highlights of December 2026 meeting</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>EMA What's New RSS</strong></span>
+          <span>게시일: <strong>2026-12-11</strong></span>
+          
+          
+          <span style="color:var(--primary);">시행 예정: <strong>2027-01-01</strong></span>
+          
+          <span><a href="https://www.ema.europa.eu/en/news/ema-management-board-highlights-december-2026-meeting" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">본 문서는 2026년 12월 개최된 EMA 관리이사회 회의 결과를 담고 있으며, EU 신약 제약 입법안의 관보 게재, CTIS(임상시험정보시스템) 1.0의 적응 및 CTIS 2.0 플랫폼 현대화 계획, 그리고 2027년 예산 및 업무 프로그램 승인 내용을 다루고 있습니다. 특히 CTIS 안전성 모듈의 성공적 가동과 향후 생명공학법(Biotech Act) 연계 기능 개선이 강조되었습니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>EU 신약 제약 입법안이 EU 관보에 게재되어 향후 규제 프레임워크 전반의 디지털화 및 효율성 제고 추진</li>
+            
+            <li>임상시험정보시스템(CTIS) 안전성 모듈의 성공적 가동 및 2027년 CTIS 1.0 기능 개선 사업 추진</li>
+            
+            <li>2029년 도입을 목표로 하는 차세대 현대화 CTIS 2.0 플랫폼 개발 로드맵 제시 (생명공학법 연계 기능 포함)</li>
+            
+            <li>유럽 의약품 규제 네트워크(EMRN)의 데이터 기반 의사결정 및 인공지능 활용 확대</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>EU 임상시험 규제 프레임워크 개편 및 CTIS 기능 개선에 따른 자사 유럽 다국가 임상시험 승인, 안전성 보고(SUSAR 등) 관련 내부 SOP 및 프로세스 점검 필요</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>CTIS 안전성 모듈 및 관련 규제 기관 포털 연계에 따른 직접적인 E2B(R3) 스키마 변경은 없으나, 향후 CTIS 2.0 및 EU 규제 환경 변화에 따른 DB 연동 모니터링 필요</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>유럽 다국가 임상 진행 시 CTIS 제출 및 관리 절차 변화에 발맞추어 EDC/CDMS 내 임상시험 문서 관리 및 안전성 정보 교환 워크플로우 정합성 유지 필요</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>유럽 다국가 임상시험 담당 부서는 최신 CTIS 플랫폼 업데이트 일정(CTIS 1.0 개선 및 CTIS 2.0 로드맵) 모니터링</li>
+            
+            <li>임상시험 계획 승인 및 안전성 보고 관련 사내 업무 지침(SOP) 개정 소요 파악</li>
+            
+            <li>IT 및 임상 운영(Clinical Operations) 부서는 EU 규제 디지털화 흐름에 따른 시스템 호환성 검토</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (2):</strong>
+          
+          <span class="att-pill">
+            <a href="https://www.ema.europa.eu/en/documents/other/appointment-executive-director-process_en.pdf" target="_blank" rel="noopener noreferrer">appointment-executive-director-process_en.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: bf02bb95875258d77bfac56c95854002604f26fcb25ee18d6e3153bd2024bfd3">SHA256:bf02bb9587</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://www.ema.europa.eu/en/documents/other/proceedings-nomination-appointment-next-ema-executive-director_en.pdf" target="_blank" rel="noopener noreferrer">proceedings-nomination-appointment-next-ema-executive-director_en.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: d764fa8d0ee683abaaef660ac3f99f0c9beb129f397b57396729908b33ed2f94">SHA256:d764fa8d0e</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-MEDIUM"
+        data-agency="PMDA"
+        data-categories="Clinical"
+        data-urgency="MEDIUM"
+        data-status="Notice"
+        data-change="NEW"
+        data-search="외국에서 임상개발이 선행된 항악성종양제에 관한 일본인 환자의 인용성 평가의 생각에 대하여(early consideration) 2026年12月11日 基準 new 海外で臨床開発が先行した抗悪性腫瘍剤にかかる日本人患者の忍容性評価の考え方について（early consideration）（日本語・英訳版）を掲載しました 본 문서는 외국에서 임상개발이 선행된 항암제에 대해 일본인 환자 대상 제1상 임상시험(인용성 평가)의 요부 판단 기준과 구체적인 실시 시 고려사항을 제시하는 pmda의 early consideration 가이드라인입니다. 국제공동시험(mrct) 참여 전 일본인 환자 안전성 확보를 위한 조건, 단독 혹은 병용 투여 시 평가 방법, 시작 용량 설정 시 유의사항 등을 다루고 있습니다. 자사의 글로벌 항암제 임상개발 전략 및 sop-cl-001(임상시험 계획·실시) 문서 내 pmda 규제 대응 절차에 일본인 환자 인용성 평가(early consideration) 기준 반영 검토 필요. 직접적인 safety db xml 스키마 변경은 없으나, 일본 pmda 제출용 susar 및 임상시험 안전성 정보 평가 시 지역별 안전성 프로파일 및 인용성 평가 데이터 정합성 검토 필요. edc/cdms 내 dlt(dosage-limiting toxicity) 정의 및 sae 수집 화면 설계 시 일본인 코호트 또는 초기 임상 데이터 수집 항목의 적합성 확인 필요. 安全性 治験 臨床試験 改訂 医薬品 ガイドライン 事務連絡"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-MEDIUM">MEDIUM</span>
+          <span class="badge badge-agency">PMDA</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Notice">Notice</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://www.pmda.go.jp/rs-std-jp/standards-development/guidance-guideline/0003.html" target="_blank" rel="noopener noreferrer">외국에서 임상개발이 선행된 항악성종양제에 관한 일본인 환자의 인용성 평가의 생각에 대하여(Early Consideration)</a>
+        </h3>
+        <div class="card-orig-title">원문: 2026年12月11日 基準 New 海外で臨床開発が先行した抗悪性腫瘍剤にかかる日本人患者の忍容性評価の考え方について（Early Consideration）（日本語・英訳版）を掲載しました</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>PMDA 新着情報 (JP What's New)</strong></span>
+          <span>게시일: <strong>2026-12-11</strong></span>
+          
+          
+          <span style="color:var(--primary);">시행 예정: <strong>2026-12-11</strong></span>
+          
+          <span><a href="https://www.pmda.go.jp/rs-std-jp/standards-development/guidance-guideline/0003.html" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">본 문서는 외국에서 임상개발이 선행된 항암제에 대해 일본인 환자 대상 제1상 임상시험(인용성 평가)의 요부 판단 기준과 구체적인 실시 시 고려사항을 제시하는 PMDA의 Early Consideration 가이드라인입니다. 국제공동시험(MRCT) 참여 전 일본인 환자 안전성 확보를 위한 조건, 단독 혹은 병용 투여 시 평가 방법, 시작 용량 설정 시 유의사항 등을 다루고 있습니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>항암제 등 안전역이 좁고 중대한 유해사례가 빈발하는 약제의 경우 일본인 제1상 시험(인용성 평가)의 요부를 신중히 판단할 것을 규정</li>
+            
+            <li>외국인 환자 인용성이 완료되었고 일본인 투여 경험이 없는 항암제의 단독 또는 병용 투여 시 인용성 평가의 적용 범위 명시</li>
+            
+            <li>기허가약과의 작용기전 차이, 민족 간 차이, 병용 약물과의 상호작용 가능성 등에 따라 일본인 인용성 평가 실시 여부를 결정하도록 기준 제시</li>
+            
+            <li>특정 조건 충족 시 단독 투여 외에 병용 투여 상태에서의 인용성 평가를 허용하며, 시작 용량 설정 및 대상 환자 선정 시 유의사항 안내</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>자사의 글로벌 항암제 임상개발 전략 및 SOP-CL-001(임상시험 계획·실시) 문서 내 PMDA 규제 대응 절차에 일본인 환자 인용성 평가(Early Consideration) 기준 반영 검토 필요.</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>직접적인 Safety DB XML 스키마 변경은 없으나, 일본 PMDA 제출용 SUSAR 및 임상시험 안전성 정보 평가 시 지역별 안전성 프로파일 및 인용성 평가 데이터 정합성 검토 필요.</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>EDC/CDMS 내 DLT(Dosage-Limiting Toxicity) 정의 및 SAE 수집 화면 설계 시 일본인 코호트 또는 초기 임상 데이터 수집 항목의 적합성 확인 필요.</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>임상개발(Clinical) 및 RA 부서는 일본 PMDA로의 항암제 IND/MRCT 진입 시 본 Early Consideration 가이드라인 준수 여부 검토</li>
+            
+            <li>일본인 제1상 시험 면제 가능 조건(외국 데이터로 안전성 예측 가능 여부) 및 민족 간 차이 평가 전략 수립</li>
+            
+            <li>SOP-CL-001 내 PMDA 규제 적응증 및 초기 안전성/인용성 평가 프로세스 업데이트</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (3):</strong>
+          
+          <span class="att-pill">
+            <a href="https://www.pmda.go.jp/files/000283854.pdf" target="_blank" rel="noopener noreferrer">000283854.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: a42263425a30e6c4f4cddb02c51df717e506a74302dd06e34022ebed0d4cca68">SHA256:a42263425a</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://www.pmda.go.jp/files/000283855.pdf" target="_blank" rel="noopener noreferrer">000283855.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: b65c8200c4ad7c06c5eb33f3794a06bc801b7102cfe1691e509bf6bbdf7c5566">SHA256:b65c8200c4</span>
+            
+          </span>
+          
+          <span class="att-pill">
+            <a href="https://www.pmda.go.jp/files/000283775.pdf" target="_blank" rel="noopener noreferrer">000283775.pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: d69598130fab9bdb1664fc8b44d131b56f45aca888d06dd4b53e90c402474169">SHA256:d69598130f</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+      <article
+        class="doc-card urgency-MEDIUM"
+        data-agency="MFDS"
+        data-categories="PV|Clinical|SafetyDB·E2B"
+        data-urgency="MEDIUM"
+        data-status="Final"
+        data-change="NEW"
+        data-search="인공지능(ai)을 활용한 의약품 개발 시 고려사항(민원인안내서) 인공지능(ai)을 활용한 의약품 개발 시 고려사항(민원인안내서) 식품의약품안전처는 제약업계의 ai 기술 활용 확대에 발맞추어 의약품 개발 및 규제적 의사결정에 활용되는 ai 모델의 신뢰성 평가와 생애주기 관리에 대한 구체적인 고려사항을 제시하는 민원인안내서를 발간했습니다. 본 가이드라인은 사용맥락(cou) 정의, 모델 위험도 평가, 신뢰성 확보 계획, 성능 모니터링 및 규제기관 협의 절차를 포함하고 있으며, 임상시험 내 약물이상반응 위험도 분류 등의 구체적인 작성 예시를 제공합니다. 임상시험 및 약물감시(pv) 부문에서 ai 도구나 알고리즘을 활용할 경우, 신뢰성 평가 및 생애주기 관리 절차를 반영하여 기존 sop-pv-001(이상사례 수집·평가) 및 sop-cl-001(임상시험 데이터 관리)의 개정 또는 신규 ai 관련 표준작업지침서 제정이 필요합니다. safety db 내에서 이상반응(ae/sae) 자동 분류, 시그널 탐지, 또는 리스크 평가에 ai 모델을 적용하는 경우, 해당 모델의 사용맥락(cou) 문서화, 신뢰성 평가, 그리고 입력 데이터의 적합성 및 검증(csv) 요건을 충족해야 합니다. edc/cdms 데이터 분석이나 sae 예측 등에 ai 모델을 연계하거나 활용할 때, 모델의 추적가능성(traceability), 데이터 무결성(alcoa+), 그리고 결과물의 검증 및 일탈 문서화 체계가 확보되어야 합니다. 안전성 의약품 가이드라인 안내서 의약품안전"
+      >
+        <div class="card-badges">
+          <span class="badge badge-urgency-MEDIUM">MEDIUM</span>
+          <span class="badge badge-agency">MFDS</span>
+          <span class="badge badge-change-NEW">NEW</span>
+          <span class="badge badge-status-Final">Final</span>
+          
+          <span class="badge badge-cat">PV</span>
+          
+          <span class="badge badge-cat">Clinical</span>
+          
+          <span class="badge badge-cat">SafetyDB·E2B</span>
+          
+          
+        </div>
+
+        <h3 class="card-title">
+          <a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047" target="_blank" rel="noopener noreferrer">인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)</a>
+        </h3>
+        <div class="card-orig-title">원문: 인공지능(AI)을 활용한 의약품 개발 시 고려사항(민원인안내서)</div>
+
+        <div class="card-meta">
+          <span>소스: <strong>식약처 민원인안내서 (m_1060)</strong></span>
+          <span>게시일: <strong>2026-12-11</strong></span>
+          
+          
+          <span style="color:var(--primary);">시행 예정: <strong>2026-12-11</strong></span>
+          
+          <span><a href="https://www.mfds.go.kr/brd/m_1060/view.do?seq=16047" target="_blank" rel="noopener noreferrer">원문 페이지 열기 ↗</a></span>
+        </div>
+
+        <p class="card-summary">식품의약품안전처는 제약업계의 AI 기술 활용 확대에 발맞추어 의약품 개발 및 규제적 의사결정에 활용되는 AI 모델의 신뢰성 평가와 생애주기 관리에 대한 구체적인 고려사항을 제시하는 민원인안내서를 발간했습니다. 본 가이드라인은 사용맥락(COU) 정의, 모델 위험도 평가, 신뢰성 확보 계획, 성능 모니터링 및 규제기관 협의 절차를 포함하고 있으며, 임상시험 내 약물이상반응 위험도 분류 등의 구체적인 작성 예시를 제공합니다.</p>
+
+        
+        <div class="key-changes">
+          <div class="key-changes-title">핵심 변경점 및 주요 내용</div>
+          <ul>
+            
+            <li>AI 모델 사용 시 사람 중심의 원칙, 거버넌스, 위험기반 접근, 데이터 적합성 및 개인정보 보호 지침 마련</li>
+            
+            <li>관심 질문(Question of Interest)과 사용맥락(COU)에 따른 AI 모델의 위험도 평가 방법(모델 영향 및 결정의 결과 결합) 제시</li>
+            
+            <li>개발 데이터와 독립된 시험 데이터를 활용한 모델 성능 평가 및 과적합 방지, 일반화 가능성 검증 절차 구체화</li>
+            
+            <li>배포 이후의 지속적인 성능 모니터링, 변경 및 재평가를 포함한 생애주기 관리(Life Cycle Maintenance) 체계 구축</li>
+            
+            <li>임상시험 내 약물이상반응 위험도 분류 등을 포함한 신뢰성 평가표 작성 서식 및 예시 제공</li>
+            
+          </ul>
+        </div>
+        
+
+        <!-- 3-Column Company Impact Matrix -->
+        <div class="impact-grid">
+          <div class="impact-col sop">
+            <div class="impact-col-title">SOP · 품질문서 영향</div>
+            <p>임상시험 및 약물감시(PV) 부문에서 AI 도구나 알고리즘을 활용할 경우, 신뢰성 평가 및 생애주기 관리 절차를 반영하여 기존 SOP-PV-001(이상사례 수집·평가) 및 SOP-CL-001(임상시험 데이터 관리)의 개정 또는 신규 AI 관련 표준작업지침서 제정이 필요합니다.</p>
+          </div>
+          <div class="impact-col sdb">
+            <div class="impact-col-title">Safety DB · E2B(R3) 영향</div>
+            <p>Safety DB 내에서 이상반응(AE/SAE) 자동 분류, 시그널 탐지, 또는 리스크 평가에 AI 모델을 적용하는 경우, 해당 모델의 사용맥락(COU) 문서화, 신뢰성 평가, 그리고 입력 데이터의 적합성 및 검증(CSV) 요건을 충족해야 합니다.</p>
+          </div>
+          <div class="impact-col cdms">
+            <div class="impact-col-title">CDMS · eCRF 영향</div>
+            <p>EDC/CDMS 데이터 분석이나 SAE 예측 등에 AI 모델을 연계하거나 활용할 때, 모델의 추적가능성(Traceability), 데이터 무결성(ALCOA+), 그리고 결과물의 검증 및 일탈 문서화 체계가 확보되어야 합니다.</p>
+          </div>
+        </div>
+
+        
+        <div class="actions-box">
+          <div class="actions-box-title">권고 조치 (Recommended Actions)</div>
+          <ul>
+            
+            <li>PV 및 임상시험 부문에서 활용 중이거나 도입 예정인 AI 모델의 사용맥락(COU)과 모델 위험도(Model Risk)를 전수 조사할 것</li>
+            
+            <li>부록으로 제공된 신뢰성 평가 서식을 참고하여 자사 AI 모델에 대한 신뢰성 평가 계획 및 입증 자료를 마련할 것</li>
+            
+            <li>모델 배포 후 성능 모니터링 및 변경 관리(Re-evaluation)를 위한 IT 및 QA 부서 간 협업 체계를 정비할 것</li>
+            
+          </ul>
+        </div>
+        
+
+        
+        <div class="attachments-bar">
+          <strong>첨부파일 (1):</strong>
+          
+          <span class="att-pill">
+            <a href="https://www.mfds.go.kr/brd/m_1060/down.do?brd_id=data0011&seq=16047&data_tp=A&file_seq=2" target="_blank" rel="noopener noreferrer">인공지능(AI)을 활용한 의약품 개발시 고려사항(민원인안내서).pdf</a>
+            <span>[PDF]</span>
+            <span class="sha-code" title="SHA-256: bede01740ca98677575a53d98e032cd4c2200c1e59d6bb7772309adc9f6eaf52">SHA256:bede01740c</span>
+            
+          </span>
+          
+        </div>
+        
+      </article>
+      
+    
+    <div id="no-filter-match" class="empty-state hidden">
+      현재 선택한 필터 조건에 일치하는 문서가 없습니다. 필터를 초기화해 보세요.
+    </div>
+  </section>
+
+  <!-- Agency Execution & Error Isolation Log -->
+  <section class="panel">
+    <h2 class="panel-title">
+      <span>기관별 수집 현황 및 실패 격리 로그 (Agency Execution &amp; Error Isolation Log)</span>
+      <span style="font-size:12px;color:var(--text-subtle);font-weight:500;">개별 기관·피드 오류가 타 기관 리포트를 중단시키지 않음</span>
+    </h2>
+    <div style="overflow-x:auto;">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>기관</th>
+            <th>상태</th>
+            <th>수집</th>
+            <th>신규/개정</th>
+            <th>프리필터</th>
+            <th>관련</th>
+            <th>소요(초)</th>
+            <th>소스별 건수 및 오류 상세</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>ICH</strong><br /><span style="color:var(--text-subtle);font-size:11px;">ICH (International Council for Harmonisation)</span></td>
+            <td><span class="status-pill status-OK">OK</span></td>
+            <td>10</td>
+            <td>2</td>
+            <td>10</td>
+            <td><strong>2</strong></td>
+            <td>20.35s</td>
+            <td>
+              
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                
+                  ICH News: <strong>10</strong> · 
+                
+                  ICH Public Consultations: <strong>4</strong>
+                
+              </div>
+              
+              
+              <span style="color:var(--ok);font-size:11.5px;">오류 없음</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>EMA</strong><br /><span style="color:var(--text-subtle);font-size:11px;">EMA (European Medicines Agency)</span></td>
+            <td><span class="status-pill status-PARTIAL">PARTIAL</span></td>
+            <td>10</td>
+            <td>10</td>
+            <td>10</td>
+            <td><strong>3</strong></td>
+            <td>79.71s</td>
+            <td>
+              
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                
+                  EMA What's New RSS: <strong>10</strong> · 
+                
+                  EMA News RSS: <strong>4</strong>
+                
+              </div>
+              
+              
+              <ul class="error-list">
+                
+                <li>[EMA] AI 분석 실패 (https://www.ema.europa.eu/en/news/new-medicine-rare-progressive-bile-duct-disease-recommended-authorisation): Gemini analysis failed after 4 attempts: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}</li>
+                
+              </ul>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>FDA</strong><br /><span style="color:var(--text-subtle);font-size:11px;">FDA (U.S. Food and Drug Administration)</span></td>
+            <td><span class="status-pill status-PARTIAL">PARTIAL</span></td>
+            <td>4</td>
+            <td>4</td>
+            <td>3</td>
+            <td><strong>1</strong></td>
+            <td>14.26s</td>
+            <td>
+              
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                
+                  FDA Drugs RSS: <strong>0</strong> · 
+                
+                  FDA MedWatch Safety Alerts RSS: <strong>0</strong> · 
+                
+                  Federal Register FDA Official JSON API: <strong>4</strong>
+                
+              </div>
+              
+              
+              <ul class="error-list">
+                
+                <li>[FDA] FDA Drugs RSS: FDA.gov가 클라우드 실행 IP(GitHub Actions 등)의 RSS 요청을 제한하여 건너뛰었습니다 (Federal Register 공식 JSON API로 정상 수집 진행).</li>
+                
+                <li>[FDA] FDA MedWatch Safety Alerts RSS: FDA.gov가 클라우드 실행 IP(GitHub Actions 등)의 RSS 요청을 제한하여 건너뛰었습니다 (Federal Register 공식 JSON API로 정상 수집 진행).</li>
+                
+              </ul>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>MHRA</strong><br /><span style="color:var(--text-subtle);font-size:11px;">MHRA (UK Medicines and Healthcare products Regulatory Agency)</span></td>
+            <td><span class="status-pill status-OK">OK</span></td>
+            <td>10</td>
+            <td>4</td>
+            <td>10</td>
+            <td><strong>0</strong></td>
+            <td>47.15s</td>
+            <td>
+              
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                
+                  GOV.UK MHRA Guidance & Regulation Atom: <strong>6</strong> · 
+                
+                  GOV.UK Drug Safety Update Atom: <strong>1</strong> · 
+                
+                  GOV.UK MHRA Organisation Atom: <strong>10</strong>
+                
+              </div>
+              
+              
+              <span style="color:var(--ok);font-size:11.5px;">오류 없음</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>PMDA</strong><br /><span style="color:var(--text-subtle);font-size:11px;">PMDA (Pharmaceuticals and Medical Devices Agency)</span></td>
+            <td><span class="status-pill status-OK">OK</span></td>
+            <td>10</td>
+            <td>10</td>
+            <td>9</td>
+            <td><strong>1</strong></td>
+            <td>71.77s</td>
+            <td>
+              
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                
+                  PMDA 安全対策関連通知 (JP Safety): <strong>10</strong> · 
+                
+                  PMDA 治験中の副作用等報告制度 (JP Clinical Trials): <strong>4</strong> · 
+                
+                  PMDA 新着情報 (JP What's New): <strong>10</strong> · 
+                
+                  PMDA English Regulatory Information: <strong>0</strong> · 
+                
+                  PMDA English What's New: <strong>10</strong>
+                
+              </div>
+              
+              
+              <span style="color:var(--ok);font-size:11.5px;">오류 없음</span>
+              
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>MFDS</strong><br /><span style="color:var(--text-subtle);font-size:11px;">MFDS (식품의약품안전처)</span></td>
+            <td><span class="status-pill status-OK">OK</span></td>
+            <td>10</td>
+            <td>7</td>
+            <td>7</td>
+            <td><strong>1</strong></td>
+            <td>85.83s</td>
+            <td>
+              
+              <div style="font-size:11.5px;color:var(--text-muted);">
+                
+                  식약처 민원인안내서 (m_1060): <strong>4</strong> · 
+                
+                  식약처 입법/행정예고 (m_209): <strong>5</strong> · 
+                
+                  식약처 공지 (m_74): <strong>3</strong> · 
+                
+                  식약처 공고 (m_76): <strong>2</strong>
+                
+              </div>
+              
+              
+              <span style="color:var(--ok);font-size:11.5px;">오류 없음</span>
+              
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Generated by <strong>AraBoJaPV</strong> (Standalone Single-File HTML Report — Zero External CDN Dependencies)
+  </footer>
+</div>
+
+<script>
+(function() {
+  var state = {
+    agency: 'ALL',
+    category: 'ALL',
+    urgency: 'ALL',
+    status: 'ALL',
+    change: 'ALL',
+    query: ''
+  };
+
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.doc-card'));
+  var countEl = document.getElementById('filter-count');
+  var noMatchEl = document.getElementById('no-filter-match');
+  var agencyBtns = document.querySelectorAll('[data-filter-agency]');
+  var catBtns = document.querySelectorAll('[data-filter-category]');
+  var urgencySel = document.getElementById('urgency-select');
+  var statusSel = document.getElementById('status-select');
+  var changeSel = document.getElementById('change-select');
+  var searchInput = document.getElementById('search-input');
+  var resetBtn = document.getElementById('reset-filters');
+
+  function applyFilters() {
+    var visible = 0;
+    var q = state.query.trim().toLowerCase();
+
+    cards.forEach(function(card) {
+      var ag = card.getAttribute('data-agency') || '';
+      var cats = (card.getAttribute('data-categories') || '').split('|');
+      var urg = card.getAttribute('data-urgency') || '';
+      var st = card.getAttribute('data-status') || '';
+      var ch = card.getAttribute('data-change') || '';
+      var hay = card.getAttribute('data-search') || '';
+
+      var ok = true;
+      if (state.agency !== 'ALL' && ag !== state.agency) ok = false;
+      if (ok && state.category !== 'ALL' && cats.indexOf(state.category) === -1) ok = false;
+      if (ok && state.urgency !== 'ALL' && urg !== state.urgency) ok = false;
+      if (ok && state.status !== 'ALL' && st !== state.status) ok = false;
+      if (ok && state.change !== 'ALL' && ch !== state.change) ok = false;
+      if (ok && q && hay.indexOf(q) === -1) ok = false;
+
+      if (ok) {
+        card.classList.remove('hidden');
+        visible++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    if (countEl) {
+      countEl.textContent = '표시 중: ' + visible + ' / ' + cards.length + '건';
+    }
+    if (noMatchEl) {
+      if (cards.length > 0 && visible === 0) {
+        noMatchEl.classList.remove('hidden');
+      } else {
+        noMatchEl.classList.add('hidden');
+      }
+    }
+  }
+
+  function bindChips(nodeList, attrName, stateKey) {
+    Array.prototype.forEach.call(nodeList, function(btn) {
+      btn.addEventListener('click', function() {
+        Array.prototype.forEach.call(nodeList, function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        state[stateKey] = btn.getAttribute(attrName);
+        applyFilters();
+      });
+    });
+  }
+
+  bindChips(agencyBtns, 'data-filter-agency', 'agency');
+  bindChips(catBtns, 'data-filter-category', 'category');
+
+  if (urgencySel) urgencySel.addEventListener('change', function() { state.urgency = this.value; applyFilters(); });
+  if (statusSel) statusSel.addEventListener('change', function() { state.status = this.value; applyFilters(); });
+  if (changeSel) changeSel.addEventListener('change', function() { state.change = this.value; applyFilters(); });
+  if (searchInput) searchInput.addEventListener('input', function() { state.query = this.value; applyFilters(); });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function() {
+      state = { agency: 'ALL', category: 'ALL', urgency: 'ALL', status: 'ALL', change: 'ALL', query: '' };
+      Array.prototype.forEach.call(agencyBtns, function(b) {
+        b.classList.toggle('active', b.getAttribute('data-filter-agency') === 'ALL');
+      });
+      Array.prototype.forEach.call(catBtns, function(b) {
+        b.classList.toggle('active', b.getAttribute('data-filter-category') === 'ALL');
+      });
+      if (urgencySel) urgencySel.value = 'ALL';
+      if (statusSel) statusSel.value = 'ALL';
+      if (changeSel) changeSel.value = 'ALL';
+      if (searchInput) searchInput.value = '';
+      applyFilters();
+    });
+  }
+})();
+</script>
+</body>
+</html>

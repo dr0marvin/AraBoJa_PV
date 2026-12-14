@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-11 00:01 KST",
-  "count": 1,
+  "updated_at": "2026-12-14 09:51 KST",
+  "count": 2,
   "reports": [
+    {
+      "filename": "PV_Regulatory_Briefing_20261214.html",
+      "rel_path": "reports/PV_Regulatory_Briefing_20261214.html",
+      "date_iso": "2026-12-14",
+      "date_label": "2026.12.14 (월)",
+      "relevant_count": 8,
+      "urgent_count": 3,
+      "size_kb": 90
+    },
     {
       "filename": "PV_Regulatory_Briefing_20261210.html",
       "rel_path": "reports/PV_Regulatory_Briefing_20261210.html",
